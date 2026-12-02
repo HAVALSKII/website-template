@@ -33,7 +33,8 @@ const closeMenu = () => {
           class="app-header__toggle"
           type="button"
           :aria-expanded="isMenuOpen"
-          aria-label="Открыть меню"
+          :aria-label="isMenuOpen ? 'Закрыть меню' : 'Открыть меню'"
+          aria-controls="main-navigation"
           @click="isMenuOpen = !isMenuOpen"
         >
           <span />
@@ -42,21 +43,35 @@ const closeMenu = () => {
         </button>
 
         <nav
+          id="main-navigation"
           class="app-header__nav"
           :class="{ 'app-header__nav--open': isMenuOpen }"
           aria-label="Основная навигация"
         >
-          <NuxtLink
+          <template
             v-for="item in config.navigation"
             :key="item.href"
-            :to="item.href"
-            :target="item.external ? '_blank' : undefined"
-            :rel="item.external ? 'noopener noreferrer' : undefined"
-            class="app-header__link"
-            @click="closeMenu"
           >
-            {{ item.label }}
-          </NuxtLink>
+            <a
+              v-if="item.external"
+              :href="item.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="app-header__link"
+              @click="closeMenu"
+            >
+              {{ item.label }}
+            </a>
+
+            <NuxtLink
+              v-else
+              :to="item.href"
+              class="app-header__link"
+              @click="closeMenu"
+            >
+              {{ item.label }}
+            </NuxtLink>
+          </template>
         </nav>
       </div>
     </BaseContainer>
