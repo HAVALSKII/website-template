@@ -2,7 +2,9 @@
 <script setup lang="ts">
 import type { HeroSectionConfig } from '~/types/page'
 
-defineProps<HeroSectionConfig>()
+const props = defineProps<HeroSectionConfig>()
+
+const imageUrl = usePublicAssetUrl(props.image)
 </script>
 
 <template>
@@ -48,7 +50,7 @@ defineProps<HeroSectionConfig>()
           class="hero-section__media"
         >
           <img
-            :src="image"
+            :src="imageUrl"
             :alt="title"
             class="hero-section__image"
           >
