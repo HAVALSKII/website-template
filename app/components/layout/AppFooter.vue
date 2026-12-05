@@ -1,7 +1,7 @@
 
 <script setup lang="ts">
 const config = useSiteConfig()
-
+const getPublicAssetUrl = usePublicAssetUrl()
 const currentYear = new Date().getFullYear()
 </script>
 
@@ -17,8 +17,10 @@ const currentYear = new Date().getFullYear()
           >
             <img
               v-if="config.logo"
-              :src="config.logo"
+              :src="getPublicAssetUrl(config.logo)"
               :alt="config.name"
+              width="180"
+              height="46"
             >
 
             <span v-else>
