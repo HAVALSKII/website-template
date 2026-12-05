@@ -17,7 +17,10 @@ defineProps<ServicesSectionConfig>()
           {{ title }}
         </h2>
 
-        <p v-if="description" class="services-section__description">
+        <p
+          v-if="description"
+          class="services-section__description"
+        >
           {{ description }}
         </p>
       </header>
@@ -27,6 +30,9 @@ defineProps<ServicesSectionConfig>()
           v-for="item in items"
           :key="item.id"
           class="services-section__card"
+          :class="{
+            'services-section__card--with-image': item.image,
+          }"
         >
           <img
             v-if="item.image"
@@ -34,6 +40,7 @@ defineProps<ServicesSectionConfig>()
             :alt="item.title"
             class="services-section__image"
             loading="lazy"
+            decoding="async"
           >
 
           <div class="services-section__content">
@@ -76,6 +83,7 @@ defineProps<ServicesSectionConfig>()
     font-size: clamp(28px, 4vw, 42px);
     line-height: var(--line-height-tight);
     font-weight: var(--font-weight-bold);
+    overflow-wrap: anywhere;
   }
 
   &__description {
@@ -115,6 +123,7 @@ defineProps<ServicesSectionConfig>()
   }
 
   &__content {
+    min-width: 0;
     padding: var(--spacing-6);
   }
 
@@ -124,6 +133,7 @@ defineProps<ServicesSectionConfig>()
     font-size: var(--font-size-xl);
     line-height: var(--line-height-tight);
     font-weight: var(--font-weight-semibold);
+    overflow-wrap: anywhere;
   }
 
   &__card-description {
@@ -131,6 +141,7 @@ defineProps<ServicesSectionConfig>()
     color: var(--color-text-muted);
     font-size: var(--font-size-sm);
     line-height: var(--line-height-relaxed);
+    overflow-wrap: anywhere;
   }
 
   &__link {
@@ -144,6 +155,12 @@ defineProps<ServicesSectionConfig>()
     &:hover {
       text-decoration: underline;
     }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
   }
 
   &--list {
@@ -151,9 +168,9 @@ defineProps<ServicesSectionConfig>()
       grid-template-columns: 1fr;
     }
 
-    .services-section__card {
+    .services-section__card--with-image {
       display: grid;
-      grid-template-columns: minmax(180px, 280px) 1fr;
+      grid-template-columns: minmax(180px, 280px) minmax(0, 1fr);
     }
 
     .services-section__image {
@@ -185,14 +202,19 @@ defineProps<ServicesSectionConfig>()
     }
 
     &--list {
-      .services-section__card {
+      .services-section__card--with-image {
         grid-template-columns: 1fr;
       }
 
       .services-section__image {
+        width: 100%;
         aspect-ratio: 16 / 10;
       }
     }
+  }
+
+  @media (max-width: 480px) {
+    padding-block: var(--spacing-10);
   }
 }
 </style>

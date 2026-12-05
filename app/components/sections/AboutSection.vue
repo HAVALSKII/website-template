@@ -25,12 +25,16 @@ withDefaults(defineProps<AboutSectionConfig>(), {
           </p>
         </div>
 
-        <div v-if="image" class="about-section__media">
+        <div
+          v-if="image"
+          class="about-section__media"
+        >
           <img
             :src="image"
             :alt="title"
             class="about-section__image"
             loading="lazy"
+            decoding="async"
           >
         </div>
       </div>
@@ -51,8 +55,12 @@ withDefaults(defineProps<AboutSectionConfig>(), {
 
   &__content,
   &__media {
-    flex: 1;
+    flex: 1 1 0;
     min-width: 0;
+  }
+
+  &__content {
+    overflow-wrap: anywhere;
   }
 
   &__title {
@@ -71,12 +79,18 @@ withDefaults(defineProps<AboutSectionConfig>(), {
     white-space: pre-line;
   }
 
+  &__media {
+    aspect-ratio: 4 / 3;
+    max-height: 480px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+
   &__image {
     display: block;
     width: 100%;
-    max-height: 480px;
+    height: 100%;
     object-fit: cover;
-    border-radius: var(--radius-lg);
   }
 
   &--reverse &__inner {
@@ -93,12 +107,31 @@ withDefaults(defineProps<AboutSectionConfig>(), {
       gap: var(--spacing-8);
     }
 
+    &__content {
+      width: 100%;
+    }
+
+    &__media {
+      flex: none;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 400px;
+    }
+
     &__title {
       margin-bottom: var(--spacing-4);
     }
 
     &__description {
       font-size: var(--font-size-base);
+    }
+  }
+
+  @media (max-width: 480px) {
+    padding-block: var(--spacing-10);
+
+    &__inner {
+      gap: var(--spacing-6);
     }
   }
 }

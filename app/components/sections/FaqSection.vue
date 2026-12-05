@@ -6,7 +6,10 @@ defineProps<FaqSectionConfig>()
 </script>
 
 <template>
-  <section class="faq-section">
+  <section
+    :id="id"
+    class="faq-section"
+  >
     <BaseContainer size="lg">
       <header class="faq-section__header">
         <h2 class="faq-section__title">
@@ -21,9 +24,14 @@ defineProps<FaqSectionConfig>()
           class="faq-section__item"
         >
           <summary class="faq-section__question">
-            <span>{{ item.question }}</span>
+            <span class="faq-section__question-text">
+              {{ item.question }}
+            </span>
 
-            <span class="faq-section__icon" aria-hidden="true">
+            <span
+              class="faq-section__icon"
+              aria-hidden="true"
+            >
               +
             </span>
           </summary>
@@ -52,6 +60,7 @@ defineProps<FaqSectionConfig>()
     font-size: clamp(28px, 4vw, 42px);
     line-height: var(--line-height-tight);
     font-weight: var(--font-weight-bold);
+    overflow-wrap: anywhere;
   }
 
   &__list {
@@ -67,7 +76,8 @@ defineProps<FaqSectionConfig>()
     align-items: center;
     justify-content: space-between;
     gap: var(--spacing-5);
-    padding-block: var(--spacing-6);
+    min-height: 64px;
+    padding-block: var(--spacing-5);
     color: var(--color-text);
     font-size: var(--font-size-lg);
     font-weight: var(--font-weight-semibold);
@@ -78,6 +88,21 @@ defineProps<FaqSectionConfig>()
     &::-webkit-details-marker {
       display: none;
     }
+
+    &::marker {
+      content: '';
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 4px;
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  &__question-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   &__icon {
@@ -98,11 +123,7 @@ defineProps<FaqSectionConfig>()
     font-size: var(--font-size-base);
     line-height: var(--line-height-relaxed);
     white-space: pre-line;
-  }
-
-  &__question:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 4px;
+    overflow-wrap: anywhere;
   }
 
   @media (max-width: 600px) {
@@ -113,13 +134,20 @@ defineProps<FaqSectionConfig>()
     }
 
     &__question {
+      min-height: 60px;
+      gap: var(--spacing-4);
       padding-block: var(--spacing-5);
       font-size: var(--font-size-base);
     }
 
     &__answer {
+      padding-right: var(--spacing-8);
       font-size: var(--font-size-sm);
     }
+  }
+
+  @media (max-width: 480px) {
+    padding-block: var(--spacing-10);
   }
 }
 </style>

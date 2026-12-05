@@ -18,7 +18,7 @@ export const homePage: PageConfig = {
       variant: 'split',
       title: 'Ремонт бытовой техники',
       description: 'Профессиональный ремонт с гарантией качества. Оставьте заявку, и мы свяжемся с вами.',
-      image: '',
+      image: '/images/1671156031_1-bigfoto-name-p-kukhnya-krupnim-planom-1.jpg',
       button: {
         label: 'Оставить заявку',
         href: '#contacts',
@@ -31,6 +31,7 @@ export const homePage: PageConfig = {
       title: 'О нашей компании',
       description: 'Мы специализируемся на ремонте бытовой техники. Наша задача — обеспечить качественный сервис, прозрачные условия и удобство для каждого клиента.',
       variant: 'default',
+      image: '/images/1671156031_1-bigfoto-name-p-kukhnya-krupnim-planom-1.jpg',
     },
 
     {
@@ -44,16 +45,19 @@ export const homePage: PageConfig = {
           id: 'service-1',
           title: 'Ремонт микроволновок',
           description: 'Диагностика и устранение неисправностей микроволновых печей.',
+          image: '/images/1671156031_1-bigfoto-name-p-kukhnya-krupnim-planom-1.jpg',
         },
         {
           id: 'service-2',
           title: 'Ремонт духовых шкафов',
           description: 'Ремонт электрических духовых шкафов и замена компонентов.',
+          image: '/images/1671156031_1-bigfoto-name-p-kukhnya-krupnim-planom-1.jpg',
         },
         {
           id: 'service-3',
           title: 'Ремонт варочных панелей',
           description: 'Обслуживание и ремонт электрических и индукционных панелей.',
+          image: '/images/1671156031_1-bigfoto-name-p-kukhnya-krupnim-planom-1.jpg',
         },
       ],
     },
