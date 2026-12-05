@@ -43,7 +43,7 @@ watch(
           <img
             v-if="config.logo"
             class="app-header__logo-image"
-            :src="config.logo"
+            :src="getPublicAssetUrl(config.logo)"
             :alt="config.name"
             width="180"
             height="46"
