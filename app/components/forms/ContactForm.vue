@@ -158,6 +158,7 @@ const handleSubmit = () => {
 
     <BaseButton
       type="submit"
+      variant="secondary"
       size="lg"
       block
       :disabled="isSubmitted"
@@ -187,20 +188,20 @@ const handleSubmit = () => {
 
   &__status {
     margin: 0;
-    padding: var(--spacing-4);
-    color: var(--color-success);
-    background: var(--color-surface);
+    padding: 14px 16px;
+    color: var(--color-text);
+    background: var(--color-surface-secondary);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    font-size: var(--font-size-sm);
-    line-height: var(--line-height-base);
+    font-size: 13px;
+    line-height: 1.6;
   }
 
   &__notice {
     margin: 0;
     color: var(--color-text-muted);
-    font-size: var(--font-size-xs);
-    line-height: var(--line-height-base);
+    font-size: 12px;
+    line-height: 1.6;
   }
 }
 </style>

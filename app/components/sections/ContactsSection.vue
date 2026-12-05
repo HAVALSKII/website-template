@@ -25,6 +25,10 @@ const handleFormSubmit = (data: ContactFormData) => {
         }"
       >
         <div class="contacts-section__content">
+          <span class="contacts-section__eyebrow">
+            Контакты
+          </span>
+
           <h2 class="contacts-section__title">
             {{ title }}
           </h2>
@@ -36,57 +40,55 @@ const handleFormSubmit = (data: ContactFormData) => {
             {{ description }}
           </p>
 
-          <address class="contacts-section__list">
-            <a
-              v-if="contacts.phone"
-              class="contacts-section__item"
-              :href="`tel:${contacts.phone.replace(/[^\d+]/g, '')}`"
-            >
-              <span class="contacts-section__label">
-                Телефон
-              </span>
+          <div class="contacts-section__details">      
+            <address class="contacts-section__list">
+              <a
+                v-if="contacts.phone"
+                class="contacts-section__item"
+                :href="`tel:${contacts.phone.replace(/[^\d+]/g, '')}`"
+              >
+                <span class="contacts-section__label">Телефон</span>
+                <span class="contacts-section__value">{{ contacts.phone }}</span>
+              </a>
 
-              <span class="contacts-section__value">
-                {{ contacts.phone }}
-              </span>
-            </a>
+              <a
+                v-if="contacts.email"
+                class="contacts-section__item"
+                :href="`mailto:${contacts.email}`"
+              >
+                <span class="contacts-section__label">Электронная почта</span>
+                <span class="contacts-section__value">{{ contacts.email }}</span>
+              </a>
 
-            <a
-              v-if="contacts.email"
-              class="contacts-section__item"
-              :href="`mailto:${contacts.email}`"
-            >
-              <span class="contacts-section__label">
-                Электронная почта
-              </span>
+              <div
+                v-if="contacts.address"
+                class="contacts-section__item"
+              >
+                <span class="contacts-section__label">Адрес</span>
+                <span class="contacts-section__value">{{ contacts.address }}</span>
+              </div>
+            </address>
 
-              <span class="contacts-section__value">
-                {{ contacts.email }}
-              </span>
-            </a>
-
-            <div
-              v-if="contacts.address"
-              class="contacts-section__item"
-            >
-              <span class="contacts-section__label">
-                Адрес
-              </span>
-
-              <span class="contacts-section__value">
-                {{ contacts.address }}
-              </span>
-            </div>
-          </address>
+          </div>
         </div>
 
         <div
           v-if="props.showForm"
-          class="contacts-section__form"
+          class="contacts-section__form-panel"
         >
-          <h3 class="contacts-section__form-title">
-            Оставить заявку
-          </h3>
+          <div class="contacts-section__form-heading">
+            <span class="contacts-section__form-eyebrow">
+              Обратная связь
+            </span>
+
+            <h3 class="contacts-section__form-title">
+              Давайте обсудим ваш проект
+            </h3>
+
+            <p class="contacts-section__form-description">
+              Оставьте контакты, и мы свяжемся с вами для обсуждения деталей.
+            </p>
+          </div>
 
           <ContactForm @submit="handleFormSubmit" />
         </div>
@@ -95,7 +97,9 @@ const handleFormSubmit = (data: ContactFormData) => {
           v-if="props.showMap"
           class="contacts-section__map-placeholder"
         >
-          <span>Здесь будет карта</span>
+          <span class="contacts-section__map-label">
+            Здесь будет карта
+          </span>
         </div>
       </div>
     </BaseContainer>
@@ -105,47 +109,69 @@ const handleFormSubmit = (data: ContactFormData) => {
 <style lang="scss" scoped>
 .contacts-section {
   width: 100%;
-  padding-block: var(--spacing-20);
-  background: var(--color-surface);
+  padding: 120px 0;
+  background: var(--color-surface-secondary);
 
   &__inner {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
     align-items: start;
-    gap: var(--spacing-12);
+    gap: clamp(48px, 8vw, 112px);
 
     &--without-form {
       .contacts-section__content {
         grid-column: 1 / -1;
+        max-width: 760px;
       }
     }
   }
 
-  &__content,
-  &__form {
+  &__content {
     min-width: 0;
+    padding-top: 20px;
+  }
+
+  &__eyebrow,
+  &__form-eyebrow {
+    display: inline-block;
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &__eyebrow {
+    margin-bottom: 22px;
   }
 
   &__title {
-    margin-bottom: var(--spacing-5);
+    max-width: 560px;
+    margin: 0;
     color: var(--color-text);
-    font-size: clamp(28px, 4vw, 42px);
-    line-height: var(--line-height-tight);
-    font-weight: var(--font-weight-bold);
+    font-size: clamp(34px, 4vw, 50px);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.12;
     overflow-wrap: anywhere;
   }
 
   &__description {
-    margin-bottom: var(--spacing-8);
+    max-width: 480px;
+    margin: 24px 0 0;
     color: var(--color-text-muted);
-    font-size: var(--font-size-lg);
-    line-height: var(--line-height-relaxed);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  &__details {
+    margin-top: 56px;
   }
 
   &__list {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-6);
+    gap: 28px;
     margin: 0;
     font-style: normal;
   }
@@ -154,47 +180,93 @@ const handleFormSubmit = (data: ContactFormData) => {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--spacing-2);
+    gap: 7px;
     min-width: 0;
     color: inherit;
     text-decoration: none;
   }
 
   a.contacts-section__item {
+    .contacts-section__value {
+      transition: color var(--transition-base);
+    }
+
     &:hover .contacts-section__value {
       color: var(--color-primary);
     }
 
     &:focus-visible {
       outline: 2px solid var(--color-primary);
-      outline-offset: 4px;
-      border-radius: var(--radius-sm);
+      outline-offset: 5px;
+      border-radius: 2px;
     }
+  }
+
+  &__item-icon {
+    display: grid;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-primary);
+    font-size: 18px;
+  }
+
+  &__item-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
   }
 
   &__label {
     color: var(--color-text-muted);
-    font-size: var(--font-size-sm);
+    font-size: 13px;
   }
 
   &__value {
     color: var(--color-text);
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-semibold);
-    line-height: var(--line-height-base);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
     overflow-wrap: anywhere;
     transition: color var(--transition-base);
   }
 
-  &__form {
-    width: 100%;
+  &__form-panel {
+    min-width: 0;
+    padding: clamp(28px, 4vw, 44px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--color-background);
+    box-shadow: none;
+  }
+
+  &__form-heading {
+    margin-bottom: 32px;
+  }
+
+  &__form-eyebrow {
+    margin-bottom: 16px;
   }
 
   &__form-title {
-    margin-bottom: var(--spacing-5);
+    margin: 0;
     color: var(--color-text);
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-semibold);
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+  }
+
+  &__form-description {
+    margin: 14px 0 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    line-height: 1.7;
   }
 
   &__map-placeholder {
@@ -202,25 +274,53 @@ const handleFormSubmit = (data: ContactFormData) => {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    min-height: 300px;
+    min-height: 320px;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background: var(--color-background);
-    color: var(--color-text-muted);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
   }
 
-  @media (max-width: 768px) {
-    padding-block: var(--spacing-12);
+  &__map-label {
+    color: var(--color-text-muted);
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .contacts-section {
+    &__inner {
+      gap: 48px;
+    }
+
+    &__content {
+      padding-top: 8px;
+    }
+
+    &__form-panel {
+      padding: 28px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .contacts-section {
+    padding: 88px 0;
 
     &__inner {
       grid-template-columns: 1fr;
-      gap: var(--spacing-8);
+      gap: 44px;
     }
 
-    &__content,
-    &__form {
-      grid-column: 1;
+    &__content {
+      padding-top: 0;
+    }
+
+    &__details {
+      margin-top: 36px;
+    }
+
+    &__form-panel {
+      width: 100%;
     }
 
     &__map-placeholder {
@@ -228,17 +328,47 @@ const handleFormSubmit = (data: ContactFormData) => {
       min-height: 240px;
     }
   }
+}
 
-  @media (max-width: 480px) {
-    padding-block: var(--spacing-10);
+@media (max-width: 480px) {
+  .contacts-section {
+    padding: 72px 0;
+
+    &__eyebrow {
+      margin-bottom: 16px;
+    }
 
     &__description {
-      font-size: var(--font-size-base);
+      margin-top: 18px;
+      font-size: 15px;
+    }
+
+    &__list {
+      gap: 24px;
+    }
+
+    &__item {
+      gap: 14px;
     }
 
     &__value {
-      font-size: var(--font-size-base);
+      font-size: 15px;
     }
+
+    &__form-panel {
+      padding: 24px 20px;
+      border-radius: var(--radius-lg);
+    }
+
+    &__form-heading {
+      margin-bottom: 26px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contacts-section__value {
+    transition: none;
   }
 }
 </style>

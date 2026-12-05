@@ -2,6 +2,7 @@
 <script setup lang="ts">
 const config = useSiteConfig()
 const route = useRoute()
+const getPublicAssetUrl = usePublicAssetUrl()
 
 const isMenuOpen = ref(false)
 
@@ -41,8 +42,11 @@ watch(
         >
           <img
             v-if="config.logo"
+            class="app-header__logo-image"
             :src="config.logo"
             :alt="config.name"
+            width="180"
+            height="46"
           >
 
           <span v-else>

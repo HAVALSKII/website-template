@@ -3,7 +3,7 @@ import type { SiteConfig } from '~/types/site'
 export const siteConfig: SiteConfig = {
   name: 'Website Template',
   description: 'Универсальный шаблон сайтов',
-  logo: '',
+  logo: '/images/brand/logo-horizontal.svg',
   navigation: [
     { label: 'Главная', href: '/' },
     { label: 'О нас', href: '/#about-main' },

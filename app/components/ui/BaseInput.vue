@@ -31,7 +31,6 @@ const generatedId = useId()
 const inputId = computed(() => props.id || generatedId)
 const errorId = computed(() => `${inputId.value}-error`)
 const hintId = computed(() => `${inputId.value}-hint`)
-
 </script>
 
 <template>
@@ -85,30 +84,46 @@ const hintId = computed(() => `${inputId.value}-hint`)
 .base-input {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 
   &__label {
-    font-size: 14px;
-    font-weight: 600;
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 500;
+
+    span {
+      margin-left: 2px;
+      color: var(--color-text-muted);
+    }
   }
 
   &__field {
     width: 100%;
-    min-height: 44px;
-    padding: 10px 14px;
-    color: var(--color-text);
-    background: var(--color-background);
+    min-height: 48px;
+    padding: 12px 15px;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-radius: 10px;
     outline: none;
-    transition: var(--transition-base);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 14px;
+    transition:
+      border-color var(--transition-base),
+      box-shadow var(--transition-base);
 
     &::placeholder {
       color: var(--color-text-muted);
+      opacity: 0.7;
     }
 
-    &:focus {
-      border-color: var(--color-primary);
+    &:hover:not(:disabled) {
+      border-color: #d5d1c9;
+    }
+
+    &:focus-visible {
+      border-color: #a9a59d;
+      box-shadow: 0 0 0 3px rgb(32 37 45 / 5%);
     }
 
     &:disabled {
@@ -117,7 +132,11 @@ const hintId = computed(() => `${inputId.value}-hint`)
     }
 
     &--error {
-      border-color: #dc2626;
+      border-color: var(--color-error);
+
+      &:focus-visible {
+        box-shadow: 0 0 0 3px rgb(214 69 69 / 8%);
+      }
     }
   }
 
@@ -125,9 +144,10 @@ const hintId = computed(() => `${inputId.value}-hint`)
     margin: 0;
     color: var(--color-text-muted);
     font-size: 12px;
+    line-height: 1.5;
 
     &--error {
-      color: #dc2626;
+      color: var(--color-error);
     }
   }
 }

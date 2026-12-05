@@ -21,7 +21,7 @@ export const homePage: PageConfig = {
       image: '/images/1671156031_1-bigfoto-name-p-kukhnya-krupnim-planom-1.jpg',
       button: {
         label: 'Оставить заявку',
-        href: '#contacts',
+        href: '#contacts-main',
       },
     },
 
