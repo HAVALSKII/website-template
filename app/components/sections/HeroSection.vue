@@ -4,7 +4,9 @@ import type { HeroSectionConfig } from '~/types/page'
 
 const props = defineProps<HeroSectionConfig>()
 
-const imageUrl = usePublicAssetUrl(props.image)
+const getPublicAssetUrl = usePublicAssetUrl()
+
+const imageUrl = computed(() => getPublicAssetUrl(props.image))
 </script>
 
 <template>
