@@ -1,18 +1,22 @@
+
 import type { SiteConfig } from '~/types/site'
 
 export const siteConfig: SiteConfig = {
-  name: 'Website Template',
-  description: 'Универсальный шаблон сайтов',
+  name: 'AG Studio',
+  description: 'Разработка современных сайтов для бизнеса',
   logo: '/images/brand/logo-horizontal.svg',
+
   navigation: [
     { label: 'Главная', href: '/' },
-    { label: 'О нас', href: '/#about-main' },
     { label: 'Услуги', href: '/#services-main' },
+    { label: 'Портфолио', href: '/#gallery-main' },
+    { label: 'О нас', href: '/#about-main' },
     { label: 'Контакты', href: '/#contacts-main' },
   ],
+
   contacts: {
-    phone: '+7 (900) 000-00-00',
-    email: 'info@example.ru',
-    address: 'Ваш город',
+    phone: '+7 (920) 026-91-80',
+    email: 'a.opk152@yandex.ru',
+    address: 'Нижний Новгород',
   },
 }

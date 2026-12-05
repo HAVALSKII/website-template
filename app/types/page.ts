@@ -82,6 +82,44 @@ export interface FaqSectionConfig extends BaseSection {
 }
 
 /**
+ * Gallery
+ */
+export interface GalleryItem {
+  id: string
+  image: string
+  alt: string
+  caption?: string
+}
+
+export interface GallerySectionConfig extends BaseSection {
+  type: 'gallery'
+  title: string
+  description?: string
+  items: GalleryItem[]
+}
+
+
+/**
+ * Reviews
+ */
+export interface ReviewItem {
+  id: string
+  name: string
+  date?: string
+  rating: number
+  text: string
+  source?: string
+}
+
+export interface ReviewsSectionConfig extends BaseSection {
+  type: 'reviews'
+  title: string
+  description?: string
+  items: ReviewItem[]
+}
+
+
+/**
  * Contacts
  */
 export interface ContactsSectionConfig extends BaseSection {
@@ -91,17 +129,6 @@ export interface ContactsSectionConfig extends BaseSection {
   showForm?: boolean
   showMap?: boolean
 }
-
-/**
- * Объединённый тип всех секций
- */
-export type PageSection =
-  | HeroSectionConfig
-  | AboutSectionConfig
-  | ServicesSectionConfig
-  | FaqSectionConfig
-  | ContactsSectionConfig
-
 /**
  * Конфигурация страницы
  */
@@ -112,3 +139,91 @@ export interface PageConfig {
   seo: PageSeo
   sections: PageSection[]
 }
+
+
+/**
+ * Advantages
+ */
+export interface AdvantageItem {
+  id: string
+  icon?: string
+  title: string
+  description: string
+}
+
+export interface AdvantagesSectionConfig extends BaseSection {
+  type: 'advantages'
+  title: string
+  description?: string
+  items: AdvantageItem[]
+}
+
+/**
+ * Process
+ */
+export interface ProcessItem {
+  id: string
+  title: string
+  description: string
+}
+
+export interface ProcessSectionConfig extends BaseSection {
+  type: 'process'
+  title: string
+  description?: string
+  items: ProcessItem[]
+}
+
+
+/**
+ * Stats
+ */
+export interface StatItem {
+  id: string
+  value: string
+  label: string
+  description?: string
+}
+
+export interface StatsSectionConfig extends BaseSection {
+  type: 'stats'
+  title?: string
+  description?: string
+  items: StatItem[]
+}
+
+
+/**
+ * CTA
+ */
+export interface CtaButton {
+  label: string
+  href: string
+}
+
+export interface CtaSectionConfig extends BaseSection {
+  type: 'cta'
+  title: string
+  description?: string
+  variant?: 'light' | 'dark'
+  align?: 'left' | 'center'
+  button: CtaButton
+  secondaryButton?: CtaButton
+}
+
+/**
+ * Объединённый тип всех секций
+ */
+export type PageSection =
+  | HeroSectionConfig
+  | AboutSectionConfig
+  | ServicesSectionConfig
+  | FaqSectionConfig
+  | GallerySectionConfig
+  | ReviewsSectionConfig
+  | AdvantagesSectionConfig
+  | ProcessSectionConfig
+  | StatsSectionConfig
+  | CtaSectionConfig
+  | ContactsSectionConfig
+

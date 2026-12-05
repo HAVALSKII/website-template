@@ -41,24 +41,30 @@ const { notifications, remove } = useNotification()
 .app-notification {
   position: fixed;
   z-index: 1000;
-  right: 24px;
-  bottom: 24px;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 12px;
-  width: min(380px, calc(100% - 32px));
+  width: min(380px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
 
   &__item {
     display: flex;
+    width: 100%;
+    min-width: 0;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 12px;
     padding: 16px;
-    background: var(--color-background);
     border: 1px solid var(--color-border);
     border-left: 4px solid var(--color-primary);
     border-radius: var(--radius-md);
+    background: var(--color-background);
     box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+    pointer-events: auto;
 
     &--success {
       border-left-color: #16a34a;
@@ -78,12 +84,14 @@ const { notifications, remove } = useNotification()
   }
 
   &__message {
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-size: 14px;
     line-height: 1.5;
   }
 
   &__close {
-    flex-shrink: 0;
+    flex: 0 0 auto;
     border: 0;
     background: transparent;
     color: var(--color-text-muted);
@@ -94,16 +102,28 @@ const { notifications, remove } = useNotification()
 
 .notification-enter-active,
 .notification-leave-active {
-  transition: all 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .notification-enter-from,
 .notification-leave-to {
   opacity: 0;
-  transform: translateX(20px);
+  transform: translateY(8px);
 }
 
 .notification-leave-active {
   position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification-enter-active,
+  .notification-leave-active {
+    transition: none;
+  }
 }
 </style>
