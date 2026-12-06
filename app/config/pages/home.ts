@@ -9,7 +9,7 @@ export const homePage: PageConfig = {
   seo: {
     title: 'AG Studio — разработка сайтов для бизнеса',
     description: 'Создаём современные сайты для бизнеса: лендинги, корпоративные сайты и интернет-магазины. Продуманный дизайн, адаптивность и техническая реализация.',
-    ogImage: '/images/og-image.png',
+    ogImage: '/images/og-image.webp',
     ogImageAlt: 'AG Studio — разработка современных сайтов',
   },
 
@@ -33,7 +33,7 @@ export const homePage: PageConfig = {
       title: 'О студии AG Studio',
       description: 'Мы создаём сайты для компаний, предпринимателей и специалистов. Сочетаем визуальную эстетику, удобство использования и современные технологии, чтобы каждый проект решал конкретные задачи бизнеса.',
       variant: 'default',
-      image: '/images/portfolio/corporate.png',
+      image: '/images/portfolio/corporate.webp',
     },
 
     {
@@ -97,13 +97,13 @@ export const homePage: PageConfig = {
           id: 'service-2',
           title: 'Корпоративные сайты',
           description: 'Многостраничные сайты для компаний с информацией об услугах, команде и преимуществах.',
-          image: '/images/portfolio/corporate.png',
+          image: '/images/portfolio/corporate.webp',
         },
         {
           id: 'service-3',
           title: 'Интернет-магазины',
           description: 'Сайты для представления каталога товаров и организации онлайн-продаж.',
-          image: '/images/portfolio/ecommerce.png',
+          image: '/images/portfolio/ecommerce.webp',
         }
       ],
     },
@@ -115,7 +115,7 @@ export const homePage: PageConfig = {
       items: [
         {
           id: 'gallery-1',
-          image: '/images/portfolio/corporate.png',
+          image: '/images/portfolio/corporate.webp',
           alt: 'Концепция корпоративного сайта',
           caption: 'Корпоративный сайт',
         },
@@ -127,7 +127,7 @@ export const homePage: PageConfig = {
         },
         {
           id: 'gallery-3',
-          image: '/images/portfolio/ecommerce.png',
+          image: '/images/portfolio/ecommerce.webp',
           alt: 'Концепция интернет-магазина',
           caption: 'Интернет-магазин',
         },
