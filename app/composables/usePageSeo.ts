@@ -4,6 +4,7 @@ import type { PageSeo } from '~/types/page'
 export const usePageSeo = (seo: PageSeo) => {
   const route = useRoute()
   const runtimeConfig = useRuntimeConfig()
+  const { name } = useSiteConfig()
 
   const siteUrl = String(runtimeConfig.public.siteUrl || '')
     .replace(/\/+$/, '')
@@ -18,6 +19,20 @@ export const usePageSeo = (seo: PageSeo) => {
     return `${siteUrl}${path}`
   })
 
+  const ogImageUrl = computed(() => {
+    if (!seo.ogImage) return undefined
+
+    if (/^(https?:)?\/\//i.test(seo.ogImage)) {
+      return seo.ogImage
+    }
+
+    if (!siteUrl) return undefined
+
+    const path = seo.ogImage.replace(/^\/+/, '')
+
+    return `${siteUrl}/${path}`
+  })
+
   useSeoMeta({
     title: seo.title,
     description: seo.description,
@@ -25,14 +40,17 @@ export const usePageSeo = (seo: PageSeo) => {
 
     ogTitle: seo.title,
     ogDescription: seo.description,
-    ogImage: seo.ogImage,
+    ogImage: ogImageUrl,
+    ogImageAlt: seo.ogImageAlt,
     ogType: 'website',
     ogUrl: canonicalUrl,
+    ogSiteName: name,
+    ogLocale: 'ru_RU',
 
     twitterCard: 'summary_large_image',
     twitterTitle: seo.title,
     twitterDescription: seo.description,
-    twitterImage: seo.ogImage,
+    twitterImage: ogImageUrl,
   })
 
   useHead({

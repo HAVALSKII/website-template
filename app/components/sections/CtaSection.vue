@@ -85,13 +85,13 @@ withDefaults(defineProps<CtaSectionConfig>(), {
   }
 
   &--dark {
-    background: var(--color-secondary);
-    color: #fff;
+    background: var(--color-surface-inverted);
+    color: var(--color-text-inverted);
 
     .cta-section__description {
-      color: rgb(255 255 255 / 70%);
+        color: var(--color-text-inverted-muted);
     }
-  }
+}   
 
   &--light {
     background: var(--color-surface-secondary);

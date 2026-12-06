@@ -16,7 +16,7 @@ export const siteConfig: SiteConfig = {
 
   contacts: {
     phone: '+7 (920) 026-91-80',
-    email: 'a.opk152@yandex.ru',
+    email: 'ag-studioweb@yandex.ru',
     address: 'Нижний Новгород',
   },
 }

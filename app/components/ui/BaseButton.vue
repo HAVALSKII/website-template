@@ -78,11 +78,11 @@ withDefaults(
   }
 
   &--secondary {
-    background: var(--color-secondary);
-    color: #fff;
+    background: var(--color-button-secondary-bg);
+    color: var(--color-button-secondary-text);
 
     &:hover:not(:disabled) {
-      background: #343b46;
+      background: var(--color-button-secondary-hover);
     }
   }
 

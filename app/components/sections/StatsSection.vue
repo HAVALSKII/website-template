@@ -44,8 +44,8 @@ defineProps<StatsSectionConfig>()
 <style lang="scss" scoped>
 .stats-section {
   padding: 80px 0;
-  background: var(--color-secondary);
-  color: #fff;
+  background: var(--color-surface-inverted);
+  color: var(--color-text-inverted);
 
   &__container {
     width: 100%;
@@ -82,7 +82,7 @@ defineProps<StatsSectionConfig>()
   }
 
   &__value {
-    color: #fff;
+    color: var(--color-text-inverted);
     font-size: clamp(36px, 5vw, 52px);
     font-weight: 800;
     line-height: 1.1;
@@ -91,7 +91,7 @@ defineProps<StatsSectionConfig>()
 
   &__label {
     margin: 16px 0 0;
-    color: #fff;
+    color: var(--color-text-inverted);
     font-size: 17px;
     font-weight: 600;
     line-height: 1.4;
@@ -99,7 +99,7 @@ defineProps<StatsSectionConfig>()
 
   &__description {
     margin: 10px 0 0;
-    color: rgb(255 255 255 / 65%);
+    color: var(--color-text-inverted-muted);
     font-size: 14px;
     line-height: 1.6;
   }

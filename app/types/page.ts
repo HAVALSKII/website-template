@@ -11,6 +11,7 @@ export interface PageSeo {
   title: string
   description: string
   ogImage?: string
+  ogImageAlt?: string
   noIndex?: boolean
 }
 

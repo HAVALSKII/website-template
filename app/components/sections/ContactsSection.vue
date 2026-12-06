@@ -74,7 +74,9 @@ const handleFormSubmit = (data: ContactFormData) => {
 
         <div
           v-if="props.showForm"
+          id="contact-form"
           class="contacts-section__form-panel"
+          tabindex="-1"
         >
           <div class="contacts-section__form-heading">
             <span class="contacts-section__form-eyebrow">
@@ -243,6 +245,7 @@ const handleFormSubmit = (data: ContactFormData) => {
     border-radius: var(--radius-xl);
     background: var(--color-background);
     box-shadow: none;
+    scroll-margin-top: 24px;
   }
 
   &__form-heading {

@@ -9,6 +9,8 @@ export const homePage: PageConfig = {
   seo: {
     title: 'AG Studio — разработка сайтов для бизнеса',
     description: 'Создаём современные сайты для бизнеса: лендинги, корпоративные сайты и интернет-магазины. Продуманный дизайн, адаптивность и техническая реализация.',
+    ogImage: '/images/og-image.png',
+    ogImageAlt: 'AG Studio — разработка современных сайтов',
   },
 
   sections: [
@@ -21,7 +23,7 @@ export const homePage: PageConfig = {
       image: '/images/portfolio/hero-bg.png',
       button: {
         label: 'Обсудить проект',
-        href: '#contacts-main',
+        href: '#contact-form',
       },
     },
 
@@ -78,7 +80,6 @@ export const homePage: PageConfig = {
         },
       ],
     },
-
     {
       id: 'services-main',
       type: 'services',
@@ -106,32 +107,31 @@ export const homePage: PageConfig = {
         }
       ],
     },
-
     {
       id: 'gallery-main',
       type: 'gallery',
       title: 'Примеры наших работ',
       description: 'Знакомьтесь с визуальными концепциями и реализованными проектами.',     
-    items: [
-      {
-        id: 'gallery-1',
-        image: '/images/portfolio/corporate.png',
-        alt: 'Концепция корпоративного сайта',
-        caption: 'Корпоративный сайт',
-      },
-      {
-        id: 'gallery-2',
-        image: '/images/portfolio/premium.png',
-        alt: 'Концепция сайта премиального бренда',
-        caption: 'Сайт премиального бренда',
-      },
-      {
-        id: 'gallery-3',
-        image: '/images/portfolio/ecommerce.png',
-        alt: 'Концепция интернет-магазина',
-        caption: 'Интернет-магазин',
-      },
-    ],
+      items: [
+        {
+          id: 'gallery-1',
+          image: '/images/portfolio/corporate.png',
+          alt: 'Концепция корпоративного сайта',
+          caption: 'Корпоративный сайт',
+        },
+        {
+          id: 'gallery-2',
+          image: '/images/portfolio/premium.png',
+          alt: 'Концепция сайта премиального бренда',
+          caption: 'Сайт премиального бренда',
+        },
+        {
+          id: 'gallery-3',
+          image: '/images/portfolio/ecommerce.png',
+          alt: 'Концепция интернет-магазина',
+          caption: 'Интернет-магазин',
+        },
+      ],
     },
     {
       id: 'process-main',
@@ -195,7 +195,6 @@ export const homePage: PageConfig = {
         },
       ],
     },
-
     {
       id: 'reviews-main',
       type: 'reviews',
@@ -225,7 +224,6 @@ export const homePage: PageConfig = {
         },
       ],
     },
-
     {
       id: 'cta-main',
       type: 'cta',
@@ -235,7 +233,7 @@ export const homePage: PageConfig = {
       align: 'center',
       button: {
         label: 'Обсудить проект',
-        href: '#contacts-main',
+        href: '#contact-form',
       },
       secondaryButton: {
         label: 'Наши услуги',
