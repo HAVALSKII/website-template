@@ -1,5 +1,0 @@
-
-User-Agent: *
-Allow: /
-
-Sitemap: https://havalskii.github.io/website-template/sitemap.xml

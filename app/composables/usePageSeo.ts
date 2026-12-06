@@ -64,5 +64,32 @@ export const usePageSeo = (seo: PageSeo) => {
         },
       ]
     }),
+
+    script: computed(() => {
+      if (!canonicalUrl.value) return []
+
+      const schema = {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl.value}#webpage`,
+        name: seo.title,
+        description: seo.description,
+        url: canonicalUrl.value,
+        inLanguage: 'ru-RU',
+        isPartOf: {
+          '@id': `${siteUrl}/#website`,
+        },
+        about: {
+          '@id': `${siteUrl}/#organization`,
+        },
+      }
+
+      return [
+        {
+          type: 'application/ld+json',
+          innerHTML: JSON.stringify(schema),
+        },
+      ]
+    }),
   })
 }

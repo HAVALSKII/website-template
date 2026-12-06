@@ -2,18 +2,23 @@ export default defineEventHandler((event) => {
   const config = useRuntimeConfig(event)
 
   const siteUrl = String(config.public.siteUrl || '')
-    .replace(/\/+$/, '') || getRequestURL(event).origin
+    .replace(/\/+$/, '')
 
-  const robots = [
-    'User-agent: *',
-    'Allow: /',
-    'Disallow: /api/',
-    'Disallow: /_nuxt/',
-    '',
-    `Sitemap: ${siteUrl}/sitemap.xml`,
-  ]
+  if (!siteUrl) {
+    throw createError({
+      statusCode: 500,
+      statusMessage: 'NUXT_PUBLIC_SITE_URL is not configured',
+    })
+  }
 
-  setResponseHeader(event, 'Content-Type', 'text/plain; charset=utf-8')
+  setResponseHeaders(event, {
+    'Content-Type': 'text/plain; charset=utf-8',
+    'Cache-Control': 'public, max-age=3600',
+  })
 
-  return robots.join('\n')
+  return `User-Agent: *
+Allow: /
+
+Sitemap: ${siteUrl}/sitemap.xml
+`
 })
