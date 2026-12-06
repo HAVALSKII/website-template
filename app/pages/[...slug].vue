@@ -12,10 +12,28 @@ if (!page) {
   })
 }
 
+const breadcrumbs = computed(() => usePageBreadcrumbs(route.path))
+
 usePageSeo(page.seo)
 </script>
 
 <template>
-  <PageRenderer :sections="page.sections" />
+  <div class="dynamic-page">
+    <div class="dynamic-page__breadcrumbs">
+      <BaseContainer size="xl">
+        <BaseBreadcrumbs :items="breadcrumbs" />
+      </BaseContainer>
+    </div>
+
+    <PageRenderer :sections="page.sections" />
+  </div>
 </template>
 
+<style lang="scss" scoped>
+.dynamic-page {
+  &__breadcrumbs {
+    padding-block: 20px;
+    background: var(--color-background);
+  }
+}
+</style>

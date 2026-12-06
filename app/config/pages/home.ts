@@ -91,19 +91,22 @@ export const homePage: PageConfig = {
           id: 'service-1',
           title: 'Лендинги',
           description: 'Одностраничные сайты для презентации продукта, услуги или отдельного предложения.',
-          image: '/images/portfolio/premium.webp',
+          image: '/images/portfolio/premium.webp', 
+          href: '/services/landing',
         },
         {
           id: 'service-2',
           title: 'Корпоративные сайты',
           description: 'Многостраничные сайты для компаний с информацией об услугах, команде и преимуществах.',
           image: '/images/portfolio/corporate.webp',
+          href: '/services/corporate',
         },
         {
           id: 'service-3',
           title: 'Интернет-магазины',
           description: 'Сайты для представления каталога товаров и организации онлайн-продаж.',
           image: '/images/portfolio/ecommerce.webp',
+          href: '/services/ecommerce',
         }
       ],
     },

@@ -154,6 +154,8 @@ const getPublicAssetUrl = usePublicAssetUrl()
   }
 
   &__card {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     overflow: hidden;
     border: 1px solid var(--color-border);
@@ -206,10 +208,10 @@ const getPublicAssetUrl = usePublicAssetUrl()
     align-items: center;
     justify-content: center;
     padding-inline: 8px;
-    border: 1px solid rgb(255 255 255 / 35%);
+    border: 1px solid rgb(255 255 255 / 18%);
     border-radius: 8px;
-    background: rgb(255 255 255 / 88%);
-    color: var(--color-secondary);
+    background: rgb(20 25 32 / 78%);
+    color: #fff;
     font-size: 11px;
     font-weight: 700;
     backdrop-filter: blur(8px);
@@ -217,6 +219,7 @@ const getPublicAssetUrl = usePublicAssetUrl()
 
   &__content {
     display: flex;
+    flex: 1;
     min-width: 0;
     min-height: 210px;
     flex-direction: column;

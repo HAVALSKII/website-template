@@ -127,8 +127,8 @@ watch(
   top: 0;
   z-index: var(--z-sticky);
   width: 100%;
-  border-bottom: 1px solid rgb(32 37 45 / 5%);
-  background: rgb(248 247 244 / 92%);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 
@@ -280,7 +280,7 @@ watch(
       width: 20px;
       height: 2px;
       border-radius: var(--radius-full);
-      background: var(--color-secondary);
+      background: var(--color-text);
       transition:
         transform var(--transition-base),
         opacity var(--transition-fast);
