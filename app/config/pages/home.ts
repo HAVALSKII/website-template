@@ -20,7 +20,7 @@ export const homePage: PageConfig = {
       variant: 'split',
       title: 'Создаём сайты, которые помогают бизнесу расти',
       description: 'Разрабатываем современные сайты с продуманным дизайном, удобной структурой и адаптацией под любые устройства.',
-      image: '/images/portfolio/hero-bg.png',
+      image: '/images/portfolio/hero-bg.webp',
       button: {
         label: 'Обсудить проект',
         href: '#contact-form',
@@ -91,7 +91,7 @@ export const homePage: PageConfig = {
           id: 'service-1',
           title: 'Лендинги',
           description: 'Одностраничные сайты для презентации продукта, услуги или отдельного предложения.',
-          image: '/images/portfolio/premium.png',
+          image: '/images/portfolio/premium.webp',
         },
         {
           id: 'service-2',
@@ -121,7 +121,7 @@ export const homePage: PageConfig = {
         },
         {
           id: 'gallery-2',
-          image: '/images/portfolio/premium.png',
+          image: '/images/portfolio/premium.webp',
           alt: 'Концепция сайта премиального бренда',
           caption: 'Сайт премиального бренда',
         },

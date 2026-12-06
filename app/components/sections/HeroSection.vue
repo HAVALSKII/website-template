@@ -55,6 +55,9 @@ const imageUrl = computed(() => getPublicAssetUrl(props.image))
             :src="imageUrl"
             :alt="title"
             class="hero-section__image"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
           >
           <div class="hero-section__media-decoration" />
         </div>

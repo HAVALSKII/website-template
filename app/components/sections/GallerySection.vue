@@ -48,6 +48,7 @@ const openImage = (image: string) => {
               :src="getPublicAssetUrl(item.image)"
               :alt="item.alt"
               loading="lazy"
+              decoding="async"
             />
 
             <span class="gallery-section__zoom" aria-hidden="true">
