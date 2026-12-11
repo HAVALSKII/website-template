@@ -119,9 +119,9 @@ const canonicalUrl = computed(() => {
 const absoluteCoverUrl = computed(() => {
   if (!siteUrl || !coverSrc.value) return undefined
 
-  const assetPath = coverSrc.value.replace(/^\/+/, '')
+  const url = new URL(coverSrc.value, `${new URL(siteUrl).origin}/`)
 
-  return new URL(assetPath, `${siteUrl}/`).toString()
+  return url.toString()
 })
 
 const toIsoDate = (date?: string) => {
@@ -201,8 +201,8 @@ useHead({
               ...(articleData.value.author.avatar
                 ? {
                     image: new URL(
-                      publicAssetUrl(articleData.value.author.avatar),
-                      `${siteUrl}/`,
+                        publicAssetUrl(articleData.value.author.avatar),
+                        `${new URL(siteUrl).origin}/`,
                     ).toString(),
                   }
                 : {}),
