@@ -2,9 +2,15 @@
 <script setup lang="ts">
 import type { ArticlePreview } from '~/types/article'
 
-defineProps<{
+const props = defineProps<{
   article: ArticlePreview
 }>()
+
+const publicAssetUrl = usePublicAssetUrl()
+
+const coverSrc = computed(() => {
+  return publicAssetUrl(props.article.cover.src)
+})
 
 const formatDate = (date: string) => {
   return new Intl.DateTimeFormat('ru-RU', {
@@ -22,7 +28,7 @@ const formatDate = (date: string) => {
   >
     <div class="article-card__cover">
       <img
-        :src="article.cover.src"
+        :src="coverSrc"
         :alt="article.cover.alt"
         loading="lazy"
       >

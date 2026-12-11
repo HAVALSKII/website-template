@@ -5,6 +5,7 @@ import { calculateReadingTime } from '~/utils/article-reading-time'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
+const publicAssetUrl = usePublicAssetUrl()
 
 const { data: article, error } = await useAsyncData(
   () => `article-${slug.value}`,
@@ -31,6 +32,9 @@ if (!article.value || article.value.draft) {
 }
 
 const articleData = computed(() => article.value!)
+const coverSrc = computed(() => {
+  return publicAssetUrl(articleData.value.cover.src)
+})
 
 const { data: relatedArticles } = await useAsyncData(
   () => `related-articles-${slug.value}`,
@@ -105,7 +109,7 @@ useSeoMeta({
   description: seoDescription,
   ogTitle: seoTitle,
   ogDescription: seoDescription,
-  ogImage: article.value.cover.src,
+  ogImage: coverSrc.value,
   ogType: 'article',
 })
 </script>
@@ -151,7 +155,7 @@ useSeoMeta({
 
         <div class="article-page__cover">
           <img
-            :src="articleData.cover.src"
+            :src="coverSrc"
             :alt="articleData.cover.alt"
           >
         </div>
