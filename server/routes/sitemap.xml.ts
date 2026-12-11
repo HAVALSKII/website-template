@@ -19,12 +19,19 @@ export default defineEventHandler(async (event) => {
     (page) => !page.seo.noIndex,
   )
 
-  const staticUrls = availablePages.map((page) => ({
-    path: page.path === '/'
-      ? '/'
-      : `/${page.path.replace(/^\/+|\/+$/g, '')}`,
-    lastmod: undefined as string | undefined,
-  }))
+  const staticUrls = [
+    ...availablePages.map((page) => ({
+      path: page.path === '/'
+        ? '/'
+        : `/${page.path.replace(/^\/+|\/+$/g, '')}`,
+      lastmod: undefined as string | undefined,
+    })),
+
+    {
+      path: '/articles',
+      lastmod: undefined as string | undefined,
+    },
+  ]
 
   // Опубликованные статьи из Nuxt Content.
   const articles = await queryCollection(event, 'articles')

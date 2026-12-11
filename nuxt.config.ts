@@ -30,19 +30,20 @@ export default defineNuxtConfig({
     strict: true,
     typeCheck: true,
   },
-
+  nitro: {
+    prerender: {
+      routes: [
+        '/sitemap.xml',
+        '/robots.txt',
+      ],
+    },
+  },
   app: {
     head: {
-      link: [
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=2' },
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=2' },
-        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
-        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
-      ],
       htmlAttrs: {
         lang: 'ru',
       },
-      title: 'Website Template',
+      title: 'AG - Studio',
       meta: [
         {
           name: 'viewport',
