@@ -1,6 +1,7 @@
+import { queryCollection } from '@nuxt/content/server'
 import { pages } from '../../app/config/pages'
 
-export default defineEventHandler((event) => {
+export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event)
 
   const siteUrl = String(config.public.siteUrl || '')
@@ -13,8 +14,44 @@ export default defineEventHandler((event) => {
     })
   }
 
+  // Обычные страницы из Page Builder.
   const availablePages = pages.filter(
     (page) => !page.seo.noIndex,
+  )
+
+  const staticUrls = availablePages.map((page) => ({
+    path: page.path === '/'
+      ? '/'
+      : `/${page.path.replace(/^\/+|\/+$/g, '')}`,
+    lastmod: undefined as string | undefined,
+  }))
+
+  // Опубликованные статьи из Nuxt Content.
+  const articles = await queryCollection(event, 'articles')
+    .where('draft', '=', false)
+    .select('path', 'publishedAt', 'updatedAt')
+    .all()
+
+  const articleUrls = articles
+    .filter((article) => article.path.startsWith('/articles/'))
+    .map((article) => {
+      const date = article.updatedAt || article.publishedAt
+      const parsedDate = date ? new Date(date) : null
+
+      return {
+        path: article.path,
+        lastmod: parsedDate && !Number.isNaN(parsedDate.getTime())
+          ? parsedDate.toISOString()
+          : undefined,
+      }
+    })
+
+  // Удаляем возможные дубликаты URL.
+  const uniqueUrls = new Map(
+    [...staticUrls, ...articleUrls].map((item) => [
+      item.path,
+      item,
+    ]),
   )
 
   const escapeXml = (value: string): string => {
@@ -26,14 +63,15 @@ export default defineEventHandler((event) => {
       .replace(/'/g, '&apos;')
   }
 
-  const urls = availablePages.map((page) => {
-    const path = page.path === '/'
-      ? ''
-      : `/${page.path.replace(/^\/+|\/+$/g, '')}`
+  const urls = [...uniqueUrls.values()].map((item) => {
+    const lastmod = item.lastmod
+      ? `<lastmod>${escapeXml(item.lastmod)}</lastmod>`
+      : ''
 
     return `
       <url>
-        <loc>${escapeXml(`${siteUrl}${path}`)}</loc>
+        <loc>${escapeXml(`${siteUrl}${item.path}`)}</loc>
+        ${lastmod}
       </url>
     `
   })

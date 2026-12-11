@@ -2,10 +2,10 @@
 <script setup lang="ts">
 const { articles, pending } = await useArticles()
 
-useSeoMeta({
+usePageSeo({
   title: 'Статьи',
   description: 'Полезные статьи о веб-разработке, дизайне и маркетинге.',
-})
+}, 'CollectionPage')
 </script>
 
 <template>

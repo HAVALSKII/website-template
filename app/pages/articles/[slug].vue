@@ -100,18 +100,128 @@ const formatDate = (date: string) => {
   }).format(new Date(date))
 }
 
+
 const seoTitle = article.value.seo?.title || article.value.title
 const seoDescription = article.value.seo?.description
   || article.value.description
+
+const runtimeConfig = useRuntimeConfig()
+
+const siteUrl = String(runtimeConfig.public.siteUrl || '')
+  .replace(/\/+$/, '')
+
+const canonicalUrl = computed(() => {
+  if (!siteUrl) return undefined
+
+  return `${siteUrl}${route.path}`
+})
+
+const absoluteCoverUrl = computed(() => {
+  if (!siteUrl || !coverSrc.value) return undefined
+
+  const assetPath = coverSrc.value.replace(/^\/+/, '')
+
+  return new URL(assetPath, `${siteUrl}/`).toString()
+})
+
+const toIsoDate = (date?: string) => {
+  if (!date) return undefined
+
+  const timestamp = new Date(date)
+
+  if (Number.isNaN(timestamp.getTime())) {
+    return undefined
+  }
+
+  return timestamp.toISOString()
+}
+
+const publishedAt = toIsoDate(articleData.value.publishedAt)
+const updatedAt = toIsoDate(
+  article.value.updatedAt || articleData.value.publishedAt,
+)
 
 useSeoMeta({
   title: seoTitle,
   description: seoDescription,
   ogTitle: seoTitle,
   ogDescription: seoDescription,
-  ogImage: coverSrc.value,
+  ogImage: absoluteCoverUrl,
+  ogImageAlt: article.value.cover.alt,
   ogType: 'article',
+  ogUrl: canonicalUrl,
+  twitterCard: 'summary_large_image',
+  twitterTitle: seoTitle,
+  twitterDescription: seoDescription,
+  twitterImage: absoluteCoverUrl,
 })
+
+useHead({
+  link: computed(() => {
+    if (!canonicalUrl.value) return []
+
+    return [
+      {
+        rel: 'canonical',
+        href: canonicalUrl.value,
+      },
+    ]
+  }),
+
+  script: computed(() => {
+    if (!canonicalUrl.value) return []
+
+    const schema = {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      '@id': `${canonicalUrl.value}#article`,
+      headline: seoTitle,
+      description: seoDescription,
+      image: absoluteCoverUrl.value
+        ? [absoluteCoverUrl.value]
+        : undefined,
+      datePublished: publishedAt,
+      dateModified: updatedAt,
+      inLanguage: 'ru-RU',
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl.value}#webpage`,
+      },
+      isPartOf: {
+        '@id': `${siteUrl}/#website`,
+      },
+      publisher: {
+        '@id': `${siteUrl}/#organization`,
+      },
+      ...(articleData.value.author
+        ? {
+            author: {
+              '@type': 'Person',
+              name: articleData.value.author.name,
+              ...(articleData.value.author.avatar
+                ? {
+                    image: new URL(
+                      publicAssetUrl(articleData.value.author.avatar),
+                      `${siteUrl}/`,
+                    ).toString(),
+                  }
+                : {}),
+            },
+          }
+        : {}),
+      articleSection: category.value?.title || articleData.value.category,
+      timeRequired: `PT${readingTimeMinutes.value}M`,
+    }
+
+    return [
+      {
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify(schema),
+      },
+    ]
+  }),
+})
+
 </script>
 
 <template>

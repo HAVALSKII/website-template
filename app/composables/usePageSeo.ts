@@ -1,7 +1,10 @@
 
 import type { PageSeo } from '~/types/page'
 
-export const usePageSeo = (seo: PageSeo) => {
+export const usePageSeo = (
+    seo: PageSeo,
+    schemaType: 'WebPage' | 'CollectionPage' = 'WebPage',
+  ) => {
   const route = useRoute()
   const runtimeConfig = useRuntimeConfig()
   const { name } = useSiteConfig()
@@ -70,7 +73,7 @@ export const usePageSeo = (seo: PageSeo) => {
 
       const schema = {
         '@context': 'https://schema.org',
-        '@type': 'WebPage',
+        '@type': schemaType,
         '@id': `${canonicalUrl.value}#webpage`,
         name: seo.title,
         description: seo.description,
