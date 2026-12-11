@@ -26,23 +26,23 @@ withDefaults(defineProps<CtaSectionConfig>(), {
         <p v-if="description" class="cta-section__description">
           {{ description }}
         </p>
-        <div class="cta-section__actions">
-        <a
-            class="cta-section__button cta-section__button--primary"
-            :href="button.href"
-        >
-            {{ button.label }}
-        </a>
 
-        <a
+        <div class="cta-section__actions">
+          <NuxtLink
+            class="cta-section__button cta-section__button--primary"
+            :to="button.href"
+          >
+            {{ button.label }}
+          </NuxtLink>
+
+          <NuxtLink
             v-if="secondaryButton"
             class="cta-section__button cta-section__button--outline"
-            :href="secondaryButton.href"
-        >
+            :to="secondaryButton.href"
+          >
             {{ secondaryButton.label }}
-        </a>
+          </NuxtLink>
         </div>
-
       </div>
     </div>
   </section>
@@ -89,9 +89,9 @@ withDefaults(defineProps<CtaSectionConfig>(), {
     color: var(--color-text-inverted);
 
     .cta-section__description {
-        color: var(--color-text-inverted-muted);
+      color: var(--color-text-inverted-muted);
     }
-}   
+  }
 
   &--light {
     background: var(--color-surface-secondary);
@@ -124,7 +124,7 @@ withDefaults(defineProps<CtaSectionConfig>(), {
     }
   }
 
-    &__button {
+  &__button {
     display: inline-flex;
     min-height: 52px;
     align-items: center;
@@ -136,31 +136,34 @@ withDefaults(defineProps<CtaSectionConfig>(), {
     font-weight: 600;
     text-align: center;
     text-decoration: none;
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
 
     &:focus-visible {
-        outline: 2px solid var(--color-primary);
-        outline-offset: 3px;
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
     }
 
     &--primary {
-        background: var(--color-primary);
-        color: #fff;
+      background: var(--color-primary);
+      color: #fff;
 
-        &:hover {
+      &:hover {
         background: var(--color-primary-hover);
-        }
+      }
     }
 
     &--outline {
-        border-color: currentColor;
-        color: inherit;
+      border-color: currentColor;
+      color: inherit;
 
-        &:hover {
+      &:hover {
         background: rgb(255 255 255 / 10%);
-        }
+      }
     }
-    }
+  }
 }
 
 @media (max-width: 600px) {
@@ -178,8 +181,9 @@ withDefaults(defineProps<CtaSectionConfig>(), {
       margin-top: 26px;
     }
   }
+
   .cta-section__button {
     width: 100%;
-}
+  }
 }
 </style>
