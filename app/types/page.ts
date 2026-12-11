@@ -213,6 +213,17 @@ export interface CtaSectionConfig extends BaseSection {
 }
 
 /**
+ * Articles
+ */
+export interface ArticlesSectionConfig extends BaseSection {
+  type: 'articles'
+  title: string
+  description?: string
+  limit?: number
+  showAllLink?: boolean
+}
+
+/**
  * Объединённый тип всех секций
  */
 export type PageSection =
@@ -227,4 +238,5 @@ export type PageSection =
   | StatsSectionConfig
   | CtaSectionConfig
   | ContactsSectionConfig
+  | ArticlesSectionConfig
 

@@ -228,6 +228,14 @@ export const homePage: PageConfig = {
       ],
     },
     {
+      id: 'articles-main',
+      type: 'articles',
+      title: 'Полезные статьи',
+      description: 'Делимся знаниями о веб-разработке, дизайне и развитии бизнеса.',
+      limit: 3,
+      showAllLink: true,
+    },
+    {
       id: 'cta-main',
       type: 'cta',
       title: 'Есть идея для нового сайта?',

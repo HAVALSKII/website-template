@@ -13,6 +13,7 @@ import AdvantagesSection from '~/components/sections/AdvantagesSection.vue'
 import ProcessSection from '~/components/sections/ProcessSection.vue'
 import StatsSection from '~/components/sections/StatsSection.vue'
 import CtaSection from '~/components/sections/CtaSection.vue'
+import ArticlesSection from '~/components/sections/ArticlesSection.vue'
 
 export const sectionRegistry = {
   hero: HeroSection,
@@ -24,6 +25,7 @@ export const sectionRegistry = {
   advantages: AdvantagesSection,
   process: ProcessSection,
   stats: StatsSection,
+  articles: ArticlesSection,
   cta: CtaSection,
   contacts: ContactsSection,
 } satisfies Record<PageSection['type'], Component>

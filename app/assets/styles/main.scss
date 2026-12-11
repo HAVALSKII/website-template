@@ -1,3 +1,7 @@
 @use './abstracts/variables';
 @use './base/fonts';
 @use './base/reset';
+
+html {
+  scroll-behavior: smooth;
+}
